@@ -39,10 +39,7 @@ const firebase_functions_1 = require("firebase-functions");
 const https_1 = require("firebase-functions/v2/https");
 const scheduler_1 = require("firebase-functions/v2/scheduler");
 const init_1 = require("./lib/init");
-let serviceAccount = require("../serviceAccountKey.json");
-(0, app_1.initializeApp)({
-    credential: (0, app_1.cert)(serviceAccount)
-});
+(0, app_1.initializeApp)();
 var admin = require("firebase-admin");
 exports.helloWorld = functions.https.onRequest((request, response) => {
     console.log(request.body);

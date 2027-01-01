@@ -1,5 +1,5 @@
 
-import { initializeApp, cert } from "firebase-admin/app";
+import { initializeApp } from "firebase-admin/app";
 import * as functions from "firebase-functions";
 import { logger } from "firebase-functions";
 import { onCall } from "firebase-functions/v2/https";
@@ -9,11 +9,7 @@ import { onSchedule } from "firebase-functions/v2/scheduler";
 import { firestore, pubsub } from "./lib/init"
 
 
-let serviceAccount = require("../serviceAccountKey.json");
-
-initializeApp({
-  credential: cert(serviceAccount)
-});
+initializeApp();
 
 var admin = require("firebase-admin");
 
